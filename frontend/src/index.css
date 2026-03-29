@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Ayurvedic Earth Tones */
+    --background: 40 30% 97%;
+    --foreground: 30 25% 15%;
+
+    --card: 40 25% 98%;
+    --card-foreground: 30 25% 15%;
+
+    --popover: 40 25% 98%;
+    --popover-foreground: 30 25% 15%;
+
+    /* Deep Forest Green - Primary */
+    --primary: 150 35% 28%;
+    --primary-foreground: 40 30% 97%;
+
+    /* Warm Sand - Secondary */
+    --secondary: 35 40% 90%;
+    --secondary-foreground: 30 25% 20%;
+
+    /* Soft Sage - Muted */
+    --muted: 100 15% 90%;
+    --muted-foreground: 100 10% 40%;
+
+    /* Golden Turmeric - Accent */
+    --accent: 42 85% 55%;
+    --accent-foreground: 30 25% 15%;
+
+    /* Ayurvedic Herb Green */
+    --herb: 120 30% 35%;
+    --herb-foreground: 40 30% 97%;
+
+    /* Warm Earth Brown */
+    --earth: 25 35% 35%;
+    --earth-foreground: 40 30% 97%;
+
+    /* Terracotta */
+    --terracotta: 15 60% 50%;
+    --terracotta-foreground: 40 30% 97%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 40 30% 97%;
+
+    --border: 35 25% 85%;
+    --input: 35 25% 85%;
+    --ring: 150 35% 28%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0% / 0.55) 0%, hsl(0 0% 0% / 0.45) 50%, hsl(0 0% 0% / 0.5) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(40 25% 98%) 0%, hsl(35 40% 95%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(42 85% 55%) 0%, hsl(35 70% 50%) 100%);
+    --gradient-herb: linear-gradient(135deg, hsl(120 30% 35%) 0%, hsl(150 35% 28%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(30 25% 15% / 0.06);
+    --shadow-md: 0 4px 16px hsl(30 25% 15% / 0.08);
+    --shadow-lg: 0 8px 32px hsl(30 25% 15% / 0.12);
+    --shadow-glow: 0 0 20px hsl(42 85% 55% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 150 25% 18%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 42 85% 55%;
+    --sidebar-primary-foreground: 30 25% 15%;
+    --sidebar-accent: 150 25% 25%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 150 20% 25%;
+    --sidebar-ring: 42 85% 55%;
+
+    /* Typography */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+  }
+
+  .dark {
+    --background: 30 20% 10%;
+    --foreground: 40 30% 95%;
+
+    --card: 30 20% 14%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 30 20% 14%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 150 40% 45%;
+    --primary-foreground: 30 20% 10%;
+
+    --secondary: 30 15% 20%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 30 15% 18%;
+    --muted-foreground: 40 20% 60%;
+
+    --accent: 42 85% 55%;
+    --accent-foreground: 30 20% 10%;
+
+    --herb: 120 35% 45%;
+    --herb-foreground: 30 20% 10%;
+
+    --earth: 25 30% 45%;
+    --earth-foreground: 30 20% 10%;
+
+    --terracotta: 15 55% 55%;
+    --terracotta-foreground: 30 20% 10%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 40 30% 95%;
+
+    --border: 30 15% 22%;
+    --input: 30 15% 22%;
+    --ring: 150 40% 45%;
+
+    --sidebar-background: 30 20% 8%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 42 85% 55%;
+    --sidebar-primary-foreground: 30 20% 10%;
+    --sidebar-accent: 30 15% 15%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 30 15% 18%;
+    --sidebar-ring: 42 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .ayur-card {
+    @apply rounded-xl border border-border bg-card p-6 transition-all duration-300;
+    box-shadow: var(--shadow-md);
+  }
+
+  .ayur-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .ayur-gradient-text {
+    background: var(--gradient-herb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ayur-hero-overlay {
+    background: var(--gradient-hero);
+  }
+
+  .ayur-btn-primary {
+    @apply px-6 py-3 rounded-lg font-medium text-primary-foreground transition-all duration-300;
+    background: var(--gradient-herb);
+    box-shadow: var(--shadow-md);
+  }
+
+  .ayur-btn-primary:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .ayur-btn-accent {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    background: var(--gradient-accent);
+    color: hsl(var(--foreground));
+    box-shadow: var(--shadow-md);
+  }
+
+  .ayur-btn-accent:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .ayur-input {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-background transition-all duration-300;
+  }
+
+  .ayur-input:focus {
+    @apply outline-none ring-2 ring-primary border-primary;
+  }
+
+  .ayur-sidebar {
+    background: hsl(var(--sidebar-background));
+    color: hsl(var(--sidebar-foreground));
+  }
+
+  .ayur-stat-card {
+    @apply rounded-xl p-6 transition-all duration-300 cursor-pointer;
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ayur-stat-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  .status-scheduled {
+    @apply bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-completed {
+    @apply bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-cancelled {
+    @apply bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-pending {
+    @apply bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-uploaded {
+    @apply bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .status-reviewed {
+    @apply bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  .leaf-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c0 15-10 25-25 25 15 0 25 10 25 25 0-15 10-25 25-25-15 0-25-10-25-25z' fill='%23228B22' fill-opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
